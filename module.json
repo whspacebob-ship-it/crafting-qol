@@ -2,7 +2,7 @@
   "id": "crafting-qol",
   "title": "Crafting QOL • Pathfinder 2e",
   "description": "Suivi de l’artisanat, des paiements et du temps de travail. / Track PF2e crafting projects, payments and downtime. FR · EN",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14"

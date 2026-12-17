@@ -1,6 +1,6 @@
 import {balance} from "./rules.js";
 import {
- ID,tr,esc,chief,data,projects,money,details,run,readCraft,startProject,settle,discardProject,pendingBatch,progress
+ ID,tr,esc,chief,data,projects,money,details,run,readCraft,startProject,settle,discardProject,pendingBatch,progress,progressMixed,batchProjects
 } from "./projects.js";
 
 const enabled=()=>game.system.id==="pf2e"&&game.settings.get(ID,"enabled");
@@ -155,5 +155,5 @@ Hooks.on("getSceneControlButtons",controls=>{
 });
 
 Hooks.once("ready",()=>{
- if(enabled())game.modules.get(ID).api={open:showProjects};
+ if(enabled())game.modules.get(ID).api={open:showProjects,progressMixed:(...args)=>run(()=>progressMixed(...args)),batchProjects,pendingBatch};
 });

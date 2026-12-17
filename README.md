@@ -20,3 +20,7 @@ L’échec critique et les fabrications spéciales restent sur leur parcours PF2
 ## English
 
 On a successful native Craft check, the active GM selects **Track this project**. Enter any remaining setup days and indicate whether materials were paid separately. In **Crafting QOL → Projects**, select one project per character and record days. The same advancement adds only one block of world time for parallel projects. Uncheck the clock option if that time has already passed. After setup, **Pay and receive** charges the discounted balance and delivers the item. Owners and GMs can read the project cards. Critical failures, special crafting and generic wand or scroll recipes that need a spell picker use the native PF2e workflow.
+
+Avec **QOL MJ 1.9.0** ou ultérieur, ouvre **Actions rapides → Temps libre** pour avancer l’artisanat, l’apprentissage de sorts et le réentraînement dans la même opération. Utilise des jours entiers si un projet d’artisanat est sélectionné.
+
+With **QOL MJ 1.9.0** or later, use **Quick actions → Downtime** to progress crafting, spell learning and retraining together. Use whole days when a crafting project is selected.

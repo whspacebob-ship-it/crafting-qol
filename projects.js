@@ -164,19 +164,28 @@ const journal=()=>game.settings.get(ID,"pendingBatch");
 const storeBatch=batch=>game.settings.set(ID,"pendingBatch",batch);
 export const pendingBatch=()=>!!journal()?.id;
 
+export const batchProjects=()=>projects().filter(m=>data(m).stage==="active").map(m=>({id:m.id,...data(m)}));
+const downtime=()=>game.modules?.get("qol-mj")?.api?.downtime;
+
 export async function progress(ids,days,tickClock) {
+ return progressMixed(ids,[],days*24,tickClock);
+}
+
+export async function progressMixed(ids=[],extraIds=[],hours,tickClock) {
  requireGM();
  let batch=journal();
  if(!batch?.id){
-  if(!Number.isInteger(days)||days<1||days>365||!ids?.length)
-   throw Error(tr("Sélectionne un projet et saisis de 1 à 365 jours.","Select a project and enter 1 to 365 days."));
-  const selected=[...new Set(ids)].map(id=>game.messages.get(id)).map(data);
+  if(!Number.isInteger(hours)||hours<1||hours>8760||(!ids.length&&!extraIds.length)||(ids.length&&hours%24!==0))
+   throw Error(tr("Sélectionne des projets et saisis une durée valide. L’artisanat utilise des jours entiers (24 h).",
+    "Select projects and enter a valid duration. Crafting uses full 24-hour days."));
+  const selected=[...new Set(ids)].map(id=>game.messages.get(id)).map(data)
+   .concat([...new Set(extraIds)].map(id=>downtime()?.read(id)));
   if(selected.some(project=>project?.stage!=="active")||new Set(selected.map(p=>p.actor)).size!==selected.length)
    throw Error(tr("Sélectionne au plus un projet actif par personnage.","Select at most one active project per character."));
   if(tickClock&&game.combats?.some(combat=>combat.started))
    throw Error(tr("Termine le combat pour avancer l’horloge.","End combat before advancing world time."));
-  batch={id:foundry.utils.randomID(),ids:[...new Set(ids)],days,before:game.time.worldTime,
-   after:game.time.worldTime+(tickClock?days*86400:0),clockApplied:false};
+  batch={id:foundry.utils.randomID(),ids:[...new Set(ids)],extraIds:[...new Set(extraIds)],days:hours/24,hours,
+   before:game.time.worldTime,after:game.time.worldTime+(tickClock?hours*3600:0),clockApplied:false};
   await storeBatch(batch);
  }
  if(!batch.clockApplied){
@@ -196,6 +205,10 @@ export async function progress(ids,days,tickClock) {
   const project=data(message);
   if(!project)throw Error(tr("Une carte de projet a disparu.","A project card is missing."));
   if(project.lastBatch!==batch.id)await save(message,worked(project,batch.days,batch.id));
+ }
+ for(const id of batch.extraIds??[]){
+  if(!downtime())throw Error(tr("Active QOL MJ pour reprendre l’activité.","Enable QOL MJ to resume this activity."));
+  await downtime().credit(id,batch.hours,batch.id);
  }
  await storeBatch({});
 }
