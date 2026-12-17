@@ -1,0 +1,24 @@
+.cq-dashboard {
+ width: min(42rem, 92vw);
+ max-height: 82vh;
+ overflow: hidden;
+ border: 1px solid var(--color-border-light-tertiary, #666);
+ border-radius: 6px;
+ background: var(--background-color, #202027);
+ color: var(--color-text-primary, #eee);
+ padding: .75rem;
+}
+.cq-dashboard header, .cq-dashboard footer, .cq-project {
+ display: flex;
+ align-items: center;
+ gap: .55rem;
+ flex-wrap: wrap;
+}
+.cq-dashboard header { justify-content: space-between; }
+.cq-dashboard h2 { margin: 0; }
+.cq-dashboard .cq-body { overflow: auto; max-height: 55vh; margin-block: .65rem; }
+.cq-project { padding: .55rem; border-bottom: 1px solid var(--color-border-light-tertiary, #666); }
+.cq-project p { width: 100%; margin: .15rem 0; }
+.cq-dashboard button { flex: 0 1 auto; width: auto; }
+.cq-dashboard input[type="number"] { width: 4.5rem; }
+.cq-dashboard label { display: inline-flex; gap: .35rem; align-items: center; }
