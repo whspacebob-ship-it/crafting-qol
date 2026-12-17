@@ -24,3 +24,7 @@ On a successful native Craft check, the active GM selects **Track this project**
 Avec **QOL MJ 1.9.0** ou ultérieur, ouvre **Actions rapides → Temps libre** pour avancer l’artisanat, l’apprentissage de sorts et le réentraînement dans la même opération. Utilise des jours entiers si un projet d’artisanat est sélectionné.
 
 With **QOL MJ 1.9.0** or later, use **Quick actions → Downtime** to progress crafting, spell learning and retraining together. Use whole days when a crafting project is selected.
+
+## Licence
+
+Le code original et la documentation du module sont sous [GNU General Public License version 3 uniquement](LICENSE) (GPL-3.0-only).
